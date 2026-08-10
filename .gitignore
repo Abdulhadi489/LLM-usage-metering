@@ -1,0 +1,17 @@
+# secrets — never commit real values
+.env
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# local database file (SQLite)
+*.db
+*.sqlite3
+
+# editor/OS noise
+.DS_Store
+.vscode/
+.idea/

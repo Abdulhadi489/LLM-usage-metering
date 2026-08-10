@@ -1,0 +1,22 @@
+# Optional: run Postgres instead of SQLite.
+# Not required to run this yet — SQLite (the default in .env.example) is an
+# accepted $0 alternative per the brief's stack table. Use this later if you
+# want to develop against Postgres instead.
+#
+# To use: `docker compose up -d`, then set in your .env:
+#   DATABASE_URL=postgresql://billing:billing@localhost:5432/billing
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: billing
+      POSTGRES_PASSWORD: billing
+      POSTGRES_DB: billing
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
