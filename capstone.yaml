@@ -1,7 +1,6 @@
 # Read by the evaluator to know how to boot and probe this project.
-# Filled in properly once Phase 2 (core logic) exists — placeholder for now.
 
-run: "uvicorn app.main:app --reload"
+run: "alembic upgrade head && uvicorn app.main:app --reload"
 seed: "python -m app.seed"
 test: "pytest -v"
 base_url: "http://localhost:8000"
